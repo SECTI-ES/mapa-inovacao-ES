@@ -24,17 +24,19 @@ services:
     command: >
       /bin/sh -c 'while :; do sleep 6h & wait $${!}; nginx -s reload; done & nginx -g "daemon off;"'
 
+  # Limites de memória do Redis (variáveis em mapasculturais.prod.env.sample).
+  # Sem definir = valores de produção (servidor de 16 GB).
   sessions:
     image: redis:6
     restart: unless-stopped
-    command: --maxmemory 1024Mb --maxmemory-policy allkeys-lru
+    command: --maxmemory ${REDIS_SESSIONS_MAXMEMORY:-1024mb} --maxmemory-policy allkeys-lru
     volumes:
       - ./docker-data/sessions:/data
 
   redis:
     image: redis:6
     restart: unless-stopped
-    command: --maxmemory 3144Mb --maxmemory-policy allkeys-lru
+    command: --maxmemory ${REDIS_CACHE_MAXMEMORY:-3144mb} --maxmemory-policy allkeys-lru
 
   certbot:
     image: certbot/certbot
