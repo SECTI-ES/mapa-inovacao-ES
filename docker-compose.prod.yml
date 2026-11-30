@@ -24,7 +24,8 @@ services:
     command: >
       /bin/sh -c 'while :; do sleep 6h & wait $${!}; nginx -s reload; done & nginx -g "daemon off;"'
 
-  # Limites de memória do Redis (variáveis em mapasculturais.prod.env.sample).
+  # Limites de memória do Redis: vêm do mapasculturais.prod.env
+  # (os scripts start.sh, update.sh etc. passam --env-file para o compose).
   # Sem definir = valores de produção (servidor de 16 GB).
   sessions:
     image: redis:6
