@@ -54,19 +54,15 @@ services:
 
     restart: unless-stopped
 
-    ports:
-      - "9000:9000"
+    # Sem "ports": o nginx acessa o FPM pela rede interna (mapasculturais:9000).
+    # Publicar a 9000 no host expõe o FastCGI para a internet.
     volumes:
-      - ./docker/production/config.d:/var/www/config/config.d
-
       - ./docker-data/assets:/var/www/html/assets
       - ./docker-data/public-files:/var/www/html/files
       - ./docker-data/private-files:/var/www/var/private-files
       - ./docker-data/logs:/var/www/var/logs
 
       - ./em-breve:/var/www/html/em-breve
-
-      - ./docker/production/fpm.conf:/usr/local/etc/php-fpm.d/www.conf
 
     environment:
       - REDIS_CACHE=redis
